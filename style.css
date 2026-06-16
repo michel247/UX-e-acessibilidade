@@ -1,0 +1,102 @@
+ /* Variáveis de Cores para Alto Contraste Dinâmico (Pure CSS) */
+ :root {
+     --bg-principal: #f4f6f9;
+     --bg-card: #ffffff;
+     --texto-escuro: #1e293b;
+     --texto-suave: #475569;
+     --cor-primaria: #1d4ed8;
+     /* Azul Confiante */
+     --cor-primaria-hover: #1e40af;
+     --cor-destaque: #0f766e;
+     /* Verde Segurança */
+     --borda: #e2e8f0;
+     --tamanho-base: 18px;
+ }
+
+ /* Regras de Interatividade Baseadas em Checkbox (Sem JavaScript) */
+
+ /* 1. Modo de Alto Contraste */
+ #alto-contraste-trigger:checked~.app-container {
+     --bg-principal: #000000;
+     --bg-card: #121212;
+     --texto-escuro: #ffffff;
+     --texto-suave: #e2e8f0;
+     --cor-primaria: #ffff00;
+     /* Amarelo de alto contraste */
+     --cor-primaria-hover: #e6e600;
+     --cor-destaque: #00ffff;
+     /* Ciano de alto contraste */
+     --borda: #ffffff;
+ }
+
+ /* Ajustes específicos para as cores do Alto Contraste */
+ #alto-contraste-trigger:checked~.app-container .contraste-ajuste-texto {
+     color: #000000 !important;
+ }
+
+ #alto-contraste-trigger:checked~.app-container .contraste-borda {
+     border: 2px solid #ffffff !important;
+ }
+
+ #alto-contraste-trigger:checked~.app-container .contraste-reverso {
+     background-color: #ffff00 !important;
+     color: #000000 !important;
+ }
+
+ /* 2. Ampliador de Texto */
+ #texto-maior-trigger:checked~.app-container {
+     --tamanho-base: 24px;
+ }
+
+ /* Aplicação dinâmica do tamanho de fonte base */
+ body {
+     font-size: var(--tamanho-base);
+ }
+
+ .text-dinamico-sm {
+     font-size: calc(var(--tamanho-base) * 0.85);
+ }
+
+ .text-dinamico-md {
+     font-size: var(--tamanho-base);
+ }
+
+ .text-dinamico-lg {
+     font-size: calc(var(--tamanho-base) * 1.2);
+ }
+
+ .text-dinamico-xl {
+     font-size: calc(var(--tamanho-base) * 1.5);
+ }
+
+ .text-dinamico-title {
+     font-size: calc(var(--tamanho-base) * 2);
+ }
+
+ /* Suavização geral e acessibilidade */
+ .app-container {
+     background-color: var(--bg-principal);
+     color: var(--texto-escuro);
+     transition: background-color 0.3s ease, color 0.3s ease;
+ }
+
+ .card-acessivel {
+     background-color: var(--bg-card);
+     border: 1px solid var(--borda);
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+ }
+
+ /* Garantia de foco visível para navegação por teclado */
+ *:focus-visible {
+     outline: 4px solid #f59e0b !important;
+     outline-offset: 2px;
+ }
+
+ /* Estilização elegante para o Accordion nativo <details> */
+ details summary::-webkit-details-marker {
+     display: none;
+ }
+
+ details[open] summary svg {
+     transform: rotate(180deg);
+ }
